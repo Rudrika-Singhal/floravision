@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-page: #161f12;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+html {
+  background-color: var(--bg-page);
+}
+
+body {
+  background-color: var(--bg-page);
+  color: #f3f1e7;
+}
+
+/* Respect reduced motion preference across the whole site */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Visible keyboard focus ring everywhere, since outline:none is never used */
+:focus-visible {
+  outline: 2px solid #9fe070;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------------------------------------------
+   Section title bracket decoration
+   "[ Title ]" corner-bracket frame used across
+   section headings (Trendy / Top Selling / etc.)
+---------------------------------------------- */
+.bracket-title {
+  position: relative;
+  display: inline-block;
+  padding: 0.35em 0.9em;
+}
+
+.bracket-title::before,
+.bracket-title::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1.1em;
+  border: 1.5px solid var(--bracket-color, #c7a857);
+  opacity: 0.85;
+}
+
+.bracket-title::before {
+  left: 0;
+  border-right: none;
+  border-top-left-radius: 14px;
+  border-bottom-left-radius: 14px;
+}
+
+.bracket-title::after {
+  right: 0;
+  border-left: none;
+  border-top-right-radius: 14px;
+  border-bottom-right-radius: 14px;
+}
+
+/* ---------------------------------------------
+   Blob card shape
+   The Figma cards aren't plain rounded rects -
+   top corners flare outward, bottom corners are
+   simple rounded. We fake that with asymmetric
+   border-radius rather than a clip-path, so the
+   shape still respects content reflow.
+---------------------------------------------- */
+.blob-card {
+  border-radius: 64px 64px 36px 36px / 48px 48px 36px 36px;
+}
+
+.blob-card-flat {
+  border-radius: 40px;
+}
+
+/* Custom scrollbar so it doesn't clash with the dark theme */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #11160e;
+}
+::-webkit-scrollbar-thumb {
+  background: #2f4024;
+  border-radius: 8px;
+}
